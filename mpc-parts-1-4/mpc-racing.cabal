@@ -1,0 +1,28 @@
+cabal-version:      2.4
+name:               mpc-racing
+version:            0.1.0.0
+synopsis:           Functional MPC for autonomous racing, Parts I to IV
+build-type:         Simple
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall -Wno-unused-matches -Wno-unused-imports
+    build-depends:    base >=4.14 && <5
+
+library
+    import:           shared
+    hs-source-dirs:   src
+    exposed-modules:  MPC.Types
+                      MPC.Linear
+                      MPC.Track
+                      MPC.Model
+                      MPC.Linearise
+
+test-suite tests
+    import:           shared
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Tests.hs
+    other-modules:    IC.TestSuite
+    build-depends:    mpc-racing
+    ghc-options:      -Wno-incomplete-uni-patterns -Wno-incomplete-patterns -Wno-type-defaults
