@@ -60,15 +60,22 @@ dynamic p x@[_, _, phi, vx, vy, omega] u@[_, delta] =
 -- Question 3 (2 marks)
 
 euler :: Double -> Dynamics -> Step
-euler = undefined
+euler h f x u = x `vadd` ( h `scale` (f x u)) -- h = time step, f = derivitve, x = state space, u = input space
 
 rk4 :: Double -> Dynamics -> Step
-rk4 = undefined
+rk4 h f x u = x `vadd` (h6 `scale` (k1 `vadd` (2 `scale` k2) `vadd` (2 `scale` k3) `vadd` k4))
+    where
+        h2 = h / 2
+        h6 = h / 6
+        k1 = f x u
+        k2 = f (x `vadd` (h2 `scale` k1)) u
+        k3 = f (x `vadd` (h2 `scale` k2)) u
+        k4 = f (x `vadd` (h `scale` k3)) u
 
 ------------------------------------------------------------------------------
 -- Question 4 (1 mark)
 
-clamp mn mx= max mn . min mx
+-- clamp mn mx= max mn . min mx
 
 clampVec :: Vector -> Vector -> Vector -> Vector
 clampVec lo hi v = zipWith3 clamp lo hi v
@@ -77,4 +84,4 @@ clampVec lo hi v = zipWith3 clamp lo hi v
 -- Question 5 (1 mark)
 
 simulate :: Step -> Vector -> [Vector] -> [Vector]
-simulate = undefined
+simulate step x0 us = scanl step x0 us

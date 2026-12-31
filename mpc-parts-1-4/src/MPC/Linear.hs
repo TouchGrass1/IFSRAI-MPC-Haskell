@@ -81,6 +81,8 @@ normInf :: Vector -> Double
 normInf [] = 0
 normInf v = maximum (map abs v)
 
+clamp :: Ord c => c -> c -> c -> c
+clamp mn mx = max mn . min mx
 
 
 ------------------------------------------------------------------------------

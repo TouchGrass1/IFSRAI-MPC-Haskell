@@ -87,7 +87,7 @@ project t p = arcL
                 vQ = vA `vsub` (uClamped `scale` (vA `vsub` vB))
                 uClamped = clamp 0 1 u
 
-                clamp mn mx = max mn . min mx
+
 
         pToV :: Point -> Vector
         pToV (x,y) = [x,y]
